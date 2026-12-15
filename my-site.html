@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мой личный сайт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#cfe6f7,#0e1722);--panel:light-dark(#fff,#16212e);--ink:light-dark(#0e2a44,#eaf1f8);
+--mute:light-dark(#5a7085,#9fb2c4);--line:light-dark(#e3edf5,#223141);
+--blue:#1f6fe0;--blueDeep:#0b3a86;--green:#12b886;--teal:#1b8fb3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.home{width:42px;height:42px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--blue);cursor:pointer}
+.seg{display:flex;background:var(--panel);border-radius:99px;padding:4px;border:1px solid var(--line)}
+.seg button{border:0;background:none;color:var(--mute);font:700 14px Manrope;padding:7px 18px;border-radius:99px;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.cards{display:grid;grid-auto-flow:column;grid-auto-columns:76%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 16px;padding:0 16px 4px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;min-height:150px;border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;text-decoration:none;box-shadow:0 10px 24px -14px rgba(11,58,134,.6)}
+.card:nth-child(1){background:linear-gradient(150deg,#1f6fe0,#0b3a86)}
+.card:nth-child(2){background:linear-gradient(150deg,#1b8fb3,#0b5f86)}
+.card:nth-child(3){background:linear-gradient(150deg,#5a4fd6,#2b2b8a)}
+.card .ic{font-size:26px}.card b{font:800 20px/1.15 Manrope}
+.search{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:22px}
+.search input{border:0;background:none;color:var(--ink);font:500 16px Manrope;flex:1;outline:none}
+.search svg{color:var(--mute);flex:none}
+.hrow{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 12px}
+.hrow h2{font:800 22px Manrope;margin:0}.hrow a{color:var(--blue);font-weight:700;text-decoration:none;font-size:14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink)}
+.tile .ti{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.tile b{font:700 17px Manrope;color:var(--blue)}.tile small{color:var(--mute);font-size:13px}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:var(--green);color:#fff;font:700 17px Manrope;min-height:54px;cursor:pointer;margin:8px 0 4px}
+.btn.ghost{background:none;color:var(--blue);border:1.5px solid var(--blue)}
+.view{display:none}.view.on{display:block}
+form.add{display:flex;gap:8px;margin:4px 0 16px;flex-wrap:wrap}
+form.add input{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font:500 16px Manrope;color:var(--ink);outline:none}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px 6px 4px 4px;display:flex;align-items:center;gap:8px}
+.item label{flex:1;display:flex;gap:12px;align-items:center;cursor:pointer;padding:12px 10px}
+.item input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:none}
+.item.done label span{text-decoration:line-through;color:var(--mute)}
+.item a{flex:1;padding:12px 10px;text-decoration:none;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.item a small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.x{border:0;background:none;color:var(--mute);font-size:22px;width:44px;height:44px;cursor:pointer;flex:none}
+textarea{width:100%;min-height:50vh;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;font:500 16px/1.6 Manrope;color:var(--ink);resize:vertical;outline:none}
+.empty{color:var(--mute);text-align:center;padding:24px;font-size:14px}
+.st{color:var(--mute);font-size:13px;margin:6px 4px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:9}
+.tab{border:0;background:none;color:var(--mute);font:600 12px Manrope;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;cursor:pointer}
+.tab svg{width:24px;height:24px}.tab[aria-pressed=true]{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(min-width:721px){.wrap{padding-top:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="home" id="goHome" role="button" tabindex="0" aria-label="На главную">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>
+    </div>
+    <div class="seg" role="group" aria-label="Тил / Язык">
+      <button id="lKy" aria-pressed="false">КЫРГ</button>
+      <button id="lRu" aria-pressed="true">РУС</button>
+    </div>
+  </div>
+
+  <!-- ГЛАВНАЯ -->
+  <div class="view on" id="v-home">
+    <div class="cards" id="quick"></div>
+
+    <div class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>
+      <input id="q" data-ph="search" aria-label="Поиск" autocomplete="off">
+    </div>
+
+    <div class="hrow"><h2 data-i18n="sections"></h2><a data-go="tasks" data-i18n="all"></a></div>
+    <div class="grid">
+      <a class="tile" data-go="tasks"><div class="ti" style="background:#e6f0ff;color:#1f6fe0">✓</div><b data-i18n="tasks"></b><small id="c-tasks"></small></a>
+      <a class="tile" data-go="notes"><div class="ti" style="background:#e9fbf4;color:#12b886">✎</div><b data-i18n="note"></b><small data-i18n="noteSub"></small></a>
+      <a class="tile" data-go="links"><div class="ti" style="background:#f0edff;color:#5a4fd6">★</div><b data-i18n="links"></b><small id="c-links"></small></a>
+      <a class="tile" data-go="notes"><div class="ti" style="background:#fff2e6;color:#e8832b">☼</div><b data-i18n="today"></b><small id="today"></small></a>
+    </div>
+  </div>
+
+  <!-- ЗАДАЧИ -->
+  <div class="view" id="v-tasks">
+    <div class="hrow"><h2 data-i18n="tasks"></h2></div>
+    <form class="add" id="f-todo"><input id="i-todo" data-ph="todoPh" autocomplete="off" aria-label="Новая задача"></form>
+    <button class="btn" form="f-todo" data-i18n="addTask"></button>
+    <ul class="list" id="todos"></ul>
+  </div>
+
+  <!-- ЗАМЕТКА -->
+  <div class="view" id="v-notes">
+    <div class="hrow"><h2 data-i18n="note"></h2><span class="st" id="note-st"></span></div>
+    <textarea id="note" data-ph="notePh" aria-label="Заметка"></textarea>
+  </div>
+
+  <!-- ЗАКЛАДКИ -->
+  <div class="view" id="v-links">
+    <div class="hrow"><h2 data-i18n="links"></h2></div>
+    <form class="add" id="f-link"><input id="i-name" data-ph="namePh" aria-label="Название"><input id="i-url" placeholder="https://…" aria-label="URL" inputmode="url"></form>
+    <button class="btn" form="f-link" data-i18n="addLink"></button>
+    <ul class="list" id="links"></ul>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="Разделы">
+  <button class="tab" data-go="home" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg><span data-i18n="home"></span></button>
+  <button class="tab" data-go="tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i18n="tasks"></span></button>
+  <button class="tab" data-go="notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M9 9h6M9 13h6"/></svg><span data-i18n="notes"></span></button>
+  <button class="tab" data-go="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-i18n="links"></span></button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS='mysite.local.v2';
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch{return{}}};
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(st))}catch{}};
+const st=load();
+st.todos=st.todos||[];st.links=st.links||[];st.note=st.note||'';
+st.quick=st.quick||[{ic:'🗓️',key:'myDay',go:'tasks'},{ic:'📒',key:'notes',go:'notes'},{ic:'🔖',key:'links',go:'links'}];
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+// ---- переводы ----
+const I={
+ ru:{sections:'Разделы',all:'Все ›',tasks:'Задачи',note:'Заметка',notes:'Заметки',noteSub:'личные записи',
+  links:'Закладки',today:'Сегодня',home:'Главная',addTask:'Добавить задачу',addLink:'Добавить закладку',
+  myDay:'Мой день',search:'Поиск по закладкам',todoPh:'Что сделать?',notePh:'Мысли, планы, идеи…',namePh:'Название',
+  active:n=>n+' активных',nlinks:n=>n+' ссылок',saving:'сохраняю…',saved:'сохранено',
+  emptyTasks:'Пока пусто — добавьте первую задачу.',emptyLinks:'Сохраняйте сюда любимые сайты.',nothing:'Ничего не найдено.'},
+ ky:{sections:'Бөлүмдөр',all:'Баары ›',tasks:'Тапшырмалар',note:'Эскертме',notes:'Эскертмелер',noteSub:'жеке жазуулар',
+  links:'Бетбелгилер',today:'Бүгүн',home:'Башкы',addTask:'Тапшырма кошуу',addLink:'Бетбелги кошуу',
+  myDay:'Менин күнүм',search:'Бетбелгилерден издөө',todoPh:'Эмне кылуу керек?',notePh:'Ойлор, пландар, идеялар…',namePh:'Аталышы',
+  active:n=>n+' активдүү',nlinks:n=>n+' шилтеме',saving:'сакталууда…',saved:'сакталды',
+  emptyTasks:'Азырынча бош — биринчи тапшырманы кошуңуз.',emptyLinks:'Сүйүктүү сайттарды бул жерге сактаңыз.',nothing:'Эч нерсе табылган жок.'}
+};
+const KY_WD=['жекшемби','дүйшөмбү','шейшемби','шаршемби','бейшемби','жума','ишемби'];
+const KY_MO=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+let L=st.lang==='ky'?'ky':'ru';
+const t=k=>I[L][k];
+
+const applyLang=()=>{
+ document.documentElement.lang=L;
+ $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+ $$('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+ $('#lKy').setAttribute('aria-pressed',L==='ky');
+ $('#lRu').setAttribute('aria-pressed',L==='ru');
+ renderQuick();renderTodos();renderLinks();renderHome();
+};
+$('#lKy').onclick=()=>{L='ky';st.lang='ky';save();applyLang()};
+$('#lRu').onclick=()=>{L='ru';st.lang='ru';save();applyLang()};
+
+// ---- маршрутизация ----
+const views=['home','tasks','notes','links'];
+const show=v=>{if(!views.includes(v))v='home';
+ $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ $$('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===v));
+ if(location.hash.slice(1)!==v)location.hash=v;scrollTo(0,0)};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();show(g.dataset.go)}});
+$('#goHome').onclick=()=>show('home');
+$('#goHome').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show('home')}};
+
+// ---- быстрые карточки ----
+function renderQuick(){$('#quick').innerHTML=st.quick.map(c=>
+ `<a class="card" data-go="${esc(c.go)}"><span class="ic">${esc(c.ic)}</span><b>${esc(t(c.key))}</b></a>`).join('')}
+
+// ---- главная ----
+function renderHome(){
+ $('#c-tasks').textContent=I[L].active(st.todos.filter(x=>!x.done).length);
+ $('#c-links').textContent=I[L].nlinks(st.links.length);
+ const d=new Date();
+ $('#today').textContent=L==='ky'
+  ? `${d.getDate()}-${KY_MO[d.getMonth()]}, ${KY_WD[d.getDay()]}`
+  : d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+}
+
+// ---- задачи ----
+function renderTodos(){const T=st.todos.slice().sort((a,b)=>(a.done-b.done)||(a.at-b.at));
+ $('#todos').innerHTML=T.length?T.map(x=>
+ `<li class="item ${x.done?'done':''}" data-id="${esc(x.id)}"><label><input type="checkbox" ${x.done?'checked':''}><span>${esc(x.t)}</span></label><button class="x" aria-label="×">×</button></li>`).join('')
+ :`<div class="empty">${esc(t('emptyTasks'))}</div>`;renderHome()}
+$('#f-todo').onsubmit=e=>{e.preventDefault();const v=$('#i-todo').value.trim();if(!v)return;st.todos.push({id:nid(),t:v,done:false,at:Date.now()});save();$('#i-todo').value='';renderTodos()};
+$('#todos').addEventListener('change',e=>{const x=st.todos.find(o=>o.id===e.target.closest('li').dataset.id);if(x){x.done=e.target.checked;save();renderTodos()}});
+$('#todos').addEventListener('click',e=>{if(!e.target.matches('.x'))return;const id=e.target.closest('li').dataset.id;st.todos=st.todos.filter(o=>o.id!==id);save();renderTodos()});
+
+// ---- закладки ----
+let filter='';
+function renderLinks(){let A=st.links.slice().sort((a,b)=>a.at-b.at);
+ if(filter)A=A.filter(l=>((l.name||'')+' '+l.url).toLowerCase().includes(filter));
+ $('#links').innerHTML=A.length?A.map(l=>{const ok=/^https?:\/\//i.test(l.url);
+  return `<li class="item" data-id="${esc(l.id)}">${ok?`<a href="${esc(l.url)}" target="_blank" rel="noopener">`:'<a>'}${esc(l.name||l.url)}<small>${esc(l.url)}</small></a><button class="x" aria-label="×">×</button></li>`}).join('')
+  :`<div class="empty">${esc(filter?t('nothing'):t('emptyLinks'))}</div>`;renderHome()}
+$('#f-link').onsubmit=e=>{e.preventDefault();let u=$('#i-url').value.trim();if(!u)return;if(!/^https?:\/\//i.test(u))u='https://'+u;
+ st.links.push({id:nid(),name:$('#i-name').value.trim(),url:u,at:Date.now()});save();$('#i-name').value=$('#i-url').value='';renderLinks()};
+$('#links').addEventListener('click',e=>{if(!e.target.matches('.x'))return;const id=e.target.closest('li').dataset.id;st.links=st.links.filter(o=>o.id!==id);save();renderLinks()});
+$('#q').addEventListener('input',e=>{filter=e.target.value.trim().toLowerCase();if(filter)show('links');renderLinks()});
+
+// ---- заметка ----
+$('#note').value=st.note;let nt;
+$('#note').addEventListener('input',()=>{st.note=$('#note').value;$('#note-st').textContent=t('saving');clearTimeout(nt);
+ nt=setTimeout(()=>{save();$('#note-st').textContent=t('saved')},500)});
+
+applyLang();
+show(location.hash.slice(1)||'home');
+}
+</script>
+</body>
+</html>
